@@ -1,0 +1,52 @@
+.blur-text-container {
+  display: inline-block;
+  perspective: 1000px;
+}
+
+.blur-text {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.blur-text-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateZ(50px) rotateX(90deg);
+  filter: blur(10px);
+  animation: blurTextReveal 1s ease-out forwards;
+}
+
+.blur-text-char:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+
+.blur-text-char:nth-child(even) {
+  animation-delay: 0.2s;
+}
+
+@keyframes blurTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateZ(50px) rotateX(90deg);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateZ(25px) rotateX(45deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+.blur-text.visible .blur-text-char {
+  animation-play-state: running;
+}
+
+.blur-text:not(.visible) .blur-text-char {
+  animation-play-state: paused;
+}
+

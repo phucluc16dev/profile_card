@@ -1,0 +1,148 @@
+.skills-animation {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.skills-animation.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.skill-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.5s ease;
+  cursor: pointer;
+  opacity: 0.6;
+  transform: scale(0.9);
+  animation: skillAppear 0.6s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.skill-item:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+.skill-item.active {
+  opacity: 1;
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 30px var(--skill-color);
+}
+
+.skill-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 10px var(--skill-color));
+}
+
+.skill-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--skill-color);
+  text-shadow: 0 0 10px var(--skill-color);
+}
+
+.skill-glow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 17px;
+  background: linear-gradient(45deg, var(--skill-color), transparent, var(--skill-color));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.skill-item.active .skill-glow {
+  opacity: 0.3;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes skillAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotateY(180deg);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9) rotateY(0deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.skills-description {
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.description-text {
+  position: absolute;
+  font-size: 1rem;
+  color: #e0e0e0;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  max-width: 500px;
+  line-height: 1.4;
+}
+
+.description-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .skills-container {
+    gap: 1rem;
+  }
+  
+  .skill-item {
+    padding: 1rem;
+  }
+  
+  .skill-icon {
+    font-size: 2rem;
+  }
+  
+  .skill-name {
+    font-size: 1rem;
+  }
+  
+  .description-text {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+}
+
